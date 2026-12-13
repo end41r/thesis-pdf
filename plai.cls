@@ -10,7 +10,7 @@
 % version 2008 or later.
 %
 % This work has the LPPL maintenance status `author-maintained'.
-% 
+%
 % This work consists of the file plai.cls and the thesis example files
 % thesis.tex and bibliography.bib.
 
