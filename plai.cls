@@ -11,8 +11,8 @@
 %
 % This work has the LPPL maintenance status `author-maintained'.
 % 
-% This work consists of the files plai.cls and the example
-% files seminar.tex and bibliography.bib.
+% This work consists of the file plai.cls and the thesis example files
+% thesis.tex and bibliography.bib.
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{plai}[2023/12/01 PLAI Document Class]
@@ -116,7 +116,7 @@
   showstringspaces=false,
   %  framerule=1pt,
   xleftmargin=20pt, % indent of frame
-  captionpos=b, 
+  captionpos=b,
   aboveskip=0pt,
   belowskip=0pt,
   keywordstyle=\bfseries\color{lmublue},
@@ -154,7 +154,7 @@
 }
 
 \RequirePackage{booktabs}
-\RequirePackage[labelfont=bf,margin=10pt,justification=centering]{caption} 
+\RequirePackage[labelfont=bf,margin=10pt,justification=centering]{caption}
 \RequirePackage{microtype}
 
 
