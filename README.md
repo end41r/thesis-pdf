@@ -13,12 +13,17 @@ materials have been left out.
 
 ## Build
 
-Install a LaTeX distribution with the packages required by `plai.cls` and
-`thesis.tex`, then run:
+Install a LaTeX distribution with `pdflatex` and `bibtex`, plus the packages
+required by `plai.cls` and `thesis.tex`. Install `texcount` for word-count
+statistics. Then run the build script from the repository root:
 
 ```sh
-latexmk -pdf thesis.tex
+./thesis-pdf/build.sh
 ```
+
+The script writes intermediate files to `_build/`, places the finished
+`thesis.pdf` beside the script, and prints Texcount statistics in brief
+character-count and word-count formats when `texcount` is available.
 
 Replace the example title, author details, text, references, and images with
 your thesis content.
