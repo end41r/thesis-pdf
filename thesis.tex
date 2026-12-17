@@ -120,26 +120,77 @@
 % ---------------------------------------------- %
 \chapter{Introduction}
 \label{chapter:introduction}
+
 \section{Motivation}
+\label{sec:motivation}
+
 \section{Problem Statement}
+\label{sec:problem-statement}
+
 \section{Research Questions}
+\label{sec:research-questions}
+
+To outline the problem in a concrete way, we formulate the following research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} How accurate is the generated contract?
+    \item \textbf{RQ2:} Can we derive the same facts from Rust using static analysis?
+    \item \textbf{RQ3:} How many mismatches does the tool report and how many of them are actual bugs?
+    \item \textbf{RQ4:} How does accuracy change with model size and context level?
+\end{itemize}
+To properly answer those, we present the following structure of the thesis.
+
 \section{Outline}
+\label{sec:outline}
+
+In Chapter~\ref{chapter:background}, we provide a brief overview of the knowledge necessary to understand the problem. We discuss 
+the ownership model in Rust, it's alternatives in C, how they are made interoperable through FFIs, and what role does memory safety play in this context. In addition, we 
+also provide technicalities about the LLM frameworks needed for our approach.
+
+In Chapter~\ref{chapter:related-work}, we discuss the related work in the fields of ownership inference in C, FFI bug detection in Rust, LLM-Based approaches and how 
+this tool closes the gap between them.
+
+In Chapter~\ref{chapter:approach}, we describe the approach of the tool, including the full pipeline, divided in two parts, each for C and Rust respectively,
+how we design each part of the pipeline, and how we break down the problem.
+
+In Chapter~\ref{chapter:evaluation}, we evaluate the tool on a set of real-world libraries, and provide answers to the research questions,
+including an ablation study.
+
+In Chapters~\ref{chapter:discussion} and~\ref{chapter:conclusion}, we discuss the findings, limitations of the tool, and future work that 
+can be made to improve it. 
+
 
 % ---------------------------------------------- %
 \chapter{Background}
 \label{chapter:background}
+
 \section{Ownership \& Memory Safety in Rust}
+\label{sec:ownership-memory-safety}
+
 \section{FFIs and Binding Crates}
+\label{sec:ffi-bindings}
+
 \section{Ownership Conventions in C}
-\section{GObject Introspection Annotations}
+\label{sec:ownership-conventions-c}
+
 \section{LLMs for Program Analysis}
+\label{sec:llms-program-analysis}
 
 % ---------------------------------------------- %
 \chapter{Related Work}
 \label{chapter:related-work}
+
 \section{Ownership and Annotation Inference for C}
+\label{sec:ownership-annotation-inference-c}
+
 \section{FFI Bug Detection in Rust}
-\section{LLM-Based Specification Inference}
+\label{sec:ffi-bug-detection-rust}
+
+\section{LLM-Based Inference}
+\label{sec:llm-based-inference}
+
+\section{Positioning of this Work}
+\label{sec:positioning-of-this-work}
+
 Loring and Kinder study systematic generation of conformance tests for
 JavaScript, a related approach to checking whether software conforms to
 expected behavior \citep{conformance-testing-arxiv}. \citation{conformance-testing-arxiv} also provides a survey of related work on
@@ -147,43 +198,81 @@ expected behavior \citep{conformance-testing-arxiv}. \citation{conformance-testi
 % ---------------------------------------------- %
 \chapter{Approach}
 \label{chapter:approach}
+
 \section{Pipeline Overview}
+\label{sec:pipeline-overview}
+
 \section{Ownership and Label Model} % owned/borrowed/shared/transferred/unowned etc
+\label{sec:ownership-label-model}
+
 \section{C Side: LLM Contract Inference}
+\label{sec:c-side-llm-contract-inference}
+
 \subsection{Question design}
+
 \subsection{Levels \& Rechecks of Disputed Sites}
+
 \section{Rust Side: Rule-Based Claim Extraction}
+\label{sec:rust-side-rule-based-claim-extraction}
+
 \subsection{Following Pointers through Helpers and Drop}
+
 \subsection{Lifetime Rules}
+
 \section{Comparison and Finding Kinds} % leak, df, uaf, missing lifetime, wrong cleanup
+\label{sec:comparison-finding-kinds}
+
 \section{Triage} % contract, claim, bug, fine
+\label{sec:triage}
 
 \section{Setup \& Implementation}
+\label{sec:setup-implementation}
+
 \subsection{Model Setup}
+
 \subsection{Version Pinning \& Crate Selection}
+
 \subsection{Proof of Concepts \& Verification} % valgrind, leaks
 
 % ---------------------------------------------- %
 \chapter{Evaluation}
 \label{chapter:evaluation}
-\section{RQ1}
-\section{RQ2}
-\section{RQ3}
-\section{RQ4}
+
+\section{RQ1: How accurate is the generated contract?}
+\label{sec:rq1}
+
+\section{RQ2: Can we derive the same facts from Rust using static analysis?}
+\label{sec:rq2}
+
+\section{RQ3: How many mismatches does the tool report and how many of them are actual bugs?}
+\label{sec:rq3}
+
+\section{RQ4: How does accuracy change with model size and context level?}
+\label{sec:rq4}
+
 \section{Ablation Study}
+\label{sec:ablation}
+
 
 % ---------------------------------------------- %
 \chapter{Discussion}
 \label{chapter:discussion}
-\section{Where the Approach Fails}
+
 \section{Findings}
+\label{sec:findings}
+
 \section{Limitations}
+\label{sec:limitations}
 
 % ---------------------------------------------- %
 \chapter{Conclusion \& Future Work}
 \label{chapter:conclusion}
+
 \section{Summary}
+\label{sec:summary}
+
 \section{Future Work}
+\label{sec:future-work}
 
 % ---------------------------------------------- %
 \bibliographystyle{plainnat}
